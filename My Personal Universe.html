@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Personal Universe</title>
+<meta name="claude:search" content="A comic-book, night-city personal portfolio with projects, skills, timeline and favourites. Visitors browse and search it; the owner edits content in a password-gated panel saved in their browser. Spider-Verse style personal website.">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--red:#C1121F;--blue:#1D3FBB;--ink:#0B0D17;--navy:#10172A;--white:#fff;--grey:#aab1c5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{background:var(--ink) radial-gradient(#ffffff0d 1px,transparent 1.5px) 0 0/9px 9px;color:var(--white);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.btn,nav a{font-family:Bangers,Impact,cursive;font-weight:400;letter-spacing:.05em}
+a{color:#8fa8ff}:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#bar{position:fixed;top:0;padding-top:env(safe-area-inset-top,0px);left:0;z-index:9;width:100%}
+#prog{height:4px;background:var(--red);width:0}
+nav{background:#0B0D17ee;border-bottom:2px solid var(--blue);display:flex;gap:14px;align-items:center;padding:8px 16px}
+#links{display:flex;gap:14px;overflow-x:auto;flex:1}#links a{color:#fff;text-decoration:none;white-space:nowrap;font-size:1.05rem}#links a:hover{color:#ff5964}
+#menu{display:none}
+.btn{background:var(--red);color:#fff;border:2px solid #fff;box-shadow:4px 4px 0 var(--blue);padding:7px 16px;font-size:1.05rem;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--blue)}
+header{min-height:92vh;position:relative;display:flex;align-items:center;padding:100px 6vw 170px;background:radial-gradient(circle at 10% 20%,#c1121f66,transparent 45%),radial-gradient(circle at 90% 60%,#1d3fbb99,transparent 50%);overflow:hidden}
+header svg{position:absolute;pointer-events:none}
+#city{bottom:0;left:0;width:100%;height:150px}
+.web{top:0;right:0;width:280px;opacity:.3}
+.hero{display:flex;flex-wrap:wrap-reverse;gap:40px;align-items:center;justify-content:space-between;width:100%;max-width:1100px;margin:auto;position:relative}
+.hero>div:first-child{flex:1 1 320px}
+h1{font-size:clamp(3.2rem,11vw,7.5rem);line-height:.95;text-shadow:4px 4px 0 var(--red),-4px -2px 0 var(--blue);animation:slam .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes slam{from{transform:scale(2.2) rotate(-6deg);opacity:0}}
+.bubble{background:#fff;color:var(--ink);border-radius:18px;padding:10px 18px;display:inline-block;font-weight:600;margin:18px 0}
+.avatar{width:min(260px,65vw);aspect-ratio:1;border:6px solid #fff;box-shadow:12px 12px 0 var(--red);transform:rotate(3deg);background:var(--navy);object-fit:cover}
+section{max-width:1100px;margin:auto;padding:60px 20px;border-top:2px dashed #ffffff33}
+h2{font-size:clamp(2.2rem,6vw,3.6rem);text-shadow:3px 3px 0 var(--red);margin-bottom:22px;transform:rotate(-1deg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.panel{background:var(--navy);border:3px solid #fff;padding:16px;min-width:0;overflow-wrap:anywhere;transition:.2s}
+.panel:hover{border-color:var(--red);box-shadow:0 0 22px #c1121f99;transform:translateY(-3px)}
+.panel h3{font-size:1.45rem;color:#ff6b74}.panel p{color:var(--grey);margin:4px 0}.panel b{color:#fff}.panel img{width:100%}
+.chip{display:inline-block;border:1px solid var(--blue);background:#1d3fbb33;padding:1px 9px;margin:3px 3px 0 0;font-size:.9rem}
+.meter{height:10px;background:#000;border:1px solid #fff}.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--red))}
+.time{border-left:5px solid var(--red);padding-left:22px}.time .panel{margin-bottom:16px}
+input,textarea{width:100%;background:var(--ink);color:#fff;border:2px solid var(--blue);padding:8px;font:inherit;margin:3px 0 10px}
+.js .rv{opacity:0;transform:translateY(30px)}.rv{transition:.5s}.js .rv.on{opacity:1;transform:none}
+#top{position:fixed;right:16px;bottom:0;margin-bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:8;display:none}
+dialog{margin:auto;width:min(720px,94vw);max-height:88vh;background:var(--navy);color:#fff;border:4px solid #fff;padding:18px}dialog::backdrop{background:#000c}
+details{border:1px solid var(--blue);padding:8px;margin:6px 0}summary{cursor:pointer;font-weight:600;text-transform:capitalize}
+label{display:block;text-transform:capitalize;font-size:.9rem}
+.tools{position:sticky;bottom:-18px;background:var(--navy);padding:12px 0;display:flex;flex-wrap:wrap;gap:12px}
+#ring{position:fixed;width:28px;height:28px;border:2px solid var(--red);border-radius:50%;pointer-events:none;z-index:20;transform:translate(-50%,-50%);display:none}
+footer{text-align:center;padding:40px 20px 90px;color:var(--grey)}
+@media(max-width:700px){#menu{display:block}#links{display:none;flex-direction:column}#links.open{display:flex;max-height:65vh}nav{flex-wrap:wrap;justify-content:space-between}#links{order:3;flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="bar"><div id="prog"></div><nav><button class="btn" id="menu" aria-label="Menu">Menu</button><div id="links"></div><button class="btn" id="admin">Edit mode</button></nav></div>
+<header id="home"></header>
+<main id="main"></main>
+<footer>Built with great power. Sample entries are marked “Example” until you replace them.</footer>
+<button class="btn" id="top">Back to top</button>
+<div id="ring"></div>
+<dialog id="dlg"></dialog>
+<script>
+const KEY='universe-v1';
+const c=(title,text)=>({title,text});
+const DEFAULT={
+home:{name:'Your Name',nickname:'Your Nickname',photo:'',tagline:'Ordinary student by day. Builder by night.',intro:'I run McCarthy, a college tech club, and I’m learning how AI works from the ground up.',role:'Lead of McCarthy tech club',location:'Your city',age:'',motto:'Start where you are. Ship something.'},
+about:{story:'Example: I got curious about how things work and never really stopped.',childhood_memories:['Example: opening up an old radio'],personality:['Curious','Persistent'],strengths:['Organising people','Willing to start as a beginner'],weaknesses:['Example: taking on too much'],values:['Honesty','Community'],beliefs:['Skills are built, not born'],motivators:['Seeing club members ship their first project'],dislikes:['Example: gatekeeping'],what_makes_me_unique:'Example: I learn in public and bring others along.',philosophy:'Example: small steps, every day.',life_goals:['Build something people rely on'],want_to_experience:['A national hackathon']},
+professional:{education:[c('College','Example: your degree, department and years')],academic_achievements:['Example: semester result'],certifications:['Example: Python basics'],internships:['Example: open to my first internship'],leadership:[c('McCarthy','Running an all-in-one college tech club with 45 members.')],volunteering:['Example: peer mentoring'],competitions_and_hackathons:['Example: college coding contest'],awards:['Example: award name, year'],experiences:['Organising club activities'],resume_link:''},
+tech_lab:{skills:[{name:'Python',group:'Language',level:'25'},{name:'HTML and CSS',group:'Example: frontend',level:'40'},{name:'JavaScript',group:'Example: frontend',level:'30'},{name:'Git and GitHub',group:'Example: developer tool',level:'30'}],backend_and_databases:['Example: Flask','Example: SQLite'],frameworks_cloud_ai_design:['Example: React','Example: Google Cloud','Example: Figma'],currently_learning:['Python','How LLMs work','GATE DA and CSE (2029)'],want_to_explore:['Machine learning','Cloud']},
+projects:{items:[{name:'Example: McCarthy Club Hub',description:'A home page for club events and members.',problem:'Updates get lost in chats.',technologies:'HTML, CSS, JavaScript',my_contribution:'Idea, design and build',screenshot:'',github:'',demo:'',challenges:'Keeping content fresh',learned:'Design for the person updating it',status:'Idea'}]},
+achievements:{items:[{title:'Example: milestone',category:'Leadership',date:'2026',text:'Add achievements, certificates and recognition here.'}]},
+beyond_the_screen:{hobbies:['Example: sketching'],passions:['Technology'],creative_interests:['Example: comics'],sports:['Example: badminton'],music_books_photography_travel:['Example: night photography'],free_time:['Example: watching films'],want_to_learn:['Example: guitar'],dream_experiences:['Example: see the northern lights'],bucket_list:['Example: a solo trip']},
+favourites:Object.fromEntries('movies,tv_shows,anime,characters,actors,directors,songs,artists,albums,books,authors,quotes,colours,foods,places,games,fictional_universes,superheroes,websites,apps,creators,youtube_channels'.split(',').map(k=>[k,['Example: add your pick']])),
+personality_database:{type:'Example: not tested yet',zodiac:'Optional',introvert_extrovert:'Example: somewhere in the middle',communication_style:'Direct and friendly',happy:['A bug finally fixed'],annoyances:['Example: slow Wi-Fi'],fears:['Example: standing still'],dreams:['Build my own AI tool'],overthinking:['Example: big presentations'],comforts:['Example: music'],ideal_day:'Example: learn, build, hang out.',habits:['Example: late-night study'],pet_peeves:['Example: unread instructions'],favourite_memories:['Example: first club meet'],personal_rules:['Finish what you start']},
+my_people:{items:[c('Example: a mentor','Lesson: ask early. Add names only with their permission.'),c('Friends and influences','Example: describe a memory or lesson without private details.')]},
+journey:{items:[['Childhood','Example: first spark of curiosity'],['School','Example: favourite subject or turning point'],['College','Took on McCarthy'],['Now','Learning Python and LLMs'],['2029','Plan to take GATE']].map(([title,text])=>({title,text}))},
+future_me:{career_ambitions:['Example: work in data science or AI'],dream_companies:['Example: your pick'],dream_projects:['Build a small language model'],places_to_visit:['Example: Tokyo'],skills_to_acquire:['Maths for machine learning'],long_term_goals:['Example: mentor others'],letter_to_future_self:'Example: I hope you’re still curious.'},
+contact:{email:'',linkedin:'',github:'',instagram:'https://instagram.com/mccarthyclub.srit',other_links:['']}
+};
+const clone=o=>JSON.parse(JSON.stringify(o));
+let data=clone(DEFAULT);
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)data={...data,...s}}catch(e){}
+// Swap this object for server authentication later. A browser-side check is NOT security.
+const Auth={ok:false,async login(p){return this.ok=p==='Minnie'},logout(){this.ok=false}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
+const nice=k=>k.replace(/_/g,' ').replace(/^./,a=>a.toUpperCase());
+const url=u=>/^(https?:|mailto:|data:image\/)/i.test(u)?esc(u):'';
+const link=(u,t)=>url(u)?`<a href="${url(u)}" target="_blank" rel="noopener">${esc(t)}</a> `:'';
+
+function card(o){
+ const head=o.name||o.title;
+ let h=`<article class="panel rv"><h3>${esc(head)}</h3>`;
+ for(const[k,v]of Object.entries(o)){
+  if(v===head||!v)continue;
+  if(k==='screenshot')h+=url(v)?`<img src="${url(v)}" alt="Screenshot of ${esc(head)}">`:'';
+  else if(k==='github'||k==='demo')h+=link(v,k==='demo'?'Live demo':'GitHub');
+  else if(k==='level')h+=`<div class="meter" role="img" aria-label="${+v||0}%"><i style="width:${Math.min(+v||0,100)}%"></i></div>`;
+  else h+=`<p>${k==='text'||k==='description'?'':`<b>${nice(k)}:</b> `}${esc(v)}</p>`;
+ }
+ return h+'</article>';
+}
+function block(k,v){
+ if(Array.isArray(v)){
+  if(typeof v[0]==='object')return v.map(card).join('');
+  return `<div class="panel rv"><h3>${nice(k)}</h3>${v.filter(Boolean).map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>`;
+ }
+ if(!v)return'';
+ return `<div class="panel rv"><h3>${nice(k)}</h3><p>${k==='resume_link'?link(v,'Open resume'):esc(v)}</p></div>`;
+}
+function render(){
+ const h=data.home;
+ let sky='';for(let x=0,i=0;x<1200;x+=60,i++){const t=30+(i*47)%100;sky+=`<rect x="${x}" y="${150-t}" width="52" height="${t}" fill="#05060c"/><rect x="${x+12}" y="${162-t}" width="6" height="8" fill="${i%2?'#ffd166':'#c1121f'}"/>`}
+ let web='';for(let r=50;r<280;r+=45)web+=`<circle cx="280" cy="0" r="${r}"/>`;
+ for(const[x,y]of[[0,0],[20,120],[80,220],[170,280],[280,280]])web+=`<path d="M280 0L${x} ${y}"/>`;
+ $('#home').innerHTML=`<svg class="web" viewBox="0 0 280 280" fill="none" stroke="#fff">${web}</svg><svg id="city" viewBox="0 0 1200 150" preserveAspectRatio="none">${sky}</svg>
+ <div class="hero"><div><h1>${esc(h.name)}</h1><h3>aka ${esc(h.nickname)}</h3><div class="bubble">${esc(h.tagline)}</div><p>${esc(h.intro)}</p><p>${[h.role,h.location,h.age&&'Age '+h.age].filter(Boolean).map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</p><p><em>“${esc(h.motto)}”</em></p><br><a class="btn" href="#projects">See my projects</a> <a class="btn" href="#contact">Contact me</a></div>
+ ${url(h.photo)?`<img class="avatar" src="${url(h.photo)}" alt="${esc(h.name)}">`:`<svg class="avatar" style="position:static" viewBox="0 0 100 100" role="img" aria-label="Avatar placeholder"><circle cx="50" cy="38" r="20" fill="#C1121F"/><path d="M15 100q35-75 70 0" fill="#1D3FBB"/></svg>`}</div>`;
+ const keys=Object.keys(data).slice(1);
+ $('#links').innerHTML=['home',...keys].map(k=>`<a href="#${k.replace(/_/g,'-')}">${nice(k)}</a>`).join('');
+ $('#main').innerHTML=keys.map(k=>{
+  const s=data[k],id=k.replace(/_/g,'-');
+  let body=Object.entries(s).map(([a,b])=>block(a,b)).join('');
+  if(k==='contact')body=`<div class="panel"><h3>Find me</h3>${s.email?link('mailto:'+s.email,s.email)+'<br>':''}${['linkedin','github','instagram'].map(x=>link(s[x],nice(x))).join(' ')} ${s.other_links.map(x=>link(x,x)).join(' ')}</div>
+  <div class="panel"><h3>Send a message</h3><label>Your name<input id="cn"></label><label>Message<textarea id="cm" rows="4"></textarea></label><button class="btn" id="send">Open in email app</button><p id="note" role="status"></p></div>`;
+  const search=k==='projects'||k==='favourites'?`<input type="search" data-search="${id}" placeholder="Search ${nice(k).toLowerCase()}" aria-label="Search ${nice(k)}">`:'';
+  return `<section id="${id}"><h2>${k==='projects'?'Project multiverse':k==='favourites'?'The favourites archive':k==='journey'?'My journey':nice(k)}</h2>${search}<div class="${k==='journey'?'time':'grid'}">${body}</div></section>`;
+ }).join('');
+ document.documentElement.classList.add('js');
+ const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')));
+ document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+}
+
+/* ---------- editor ---------- */
+const dlg=$('#dlg');let draft;
+const blank=o=>Object.fromEntries(Object.keys(o).map(k=>[k,'']));
+function fields(obj,path){
+ return Object.entries(obj).map(([k,v])=>{
+  const p=path?path+'.'+k:k,label=Array.isArray(obj)?'Entry '+(+k+1):nice(k);
+  if(Array.isArray(v)&&typeof v[0]!=='object'&&k!=='items'&&k!=='skills')return `<label>${label} (one per line)<textarea data-p="${p}" data-list rows="3">${esc(v.join('\n'))}</textarea></label>`;
+  if(Array.isArray(v))return `<details data-d="${p}"><summary>${label}</summary>${fields(v,p)}<button class="btn" data-add="${p}">Add entry</button></details>`;
+  if(typeof v==='object')return `<details data-d="${p}"><summary>${label}</summary>${fields(v,p)}${Array.isArray(obj)?`<button class="btn" data-del="${p}">Remove entry</button>`:''}</details>`;
+  const img=k==='photo'||k==='screenshot';
+  return `<label>${label}<input data-p="${p}" value="${esc(v)}" ${img?'placeholder="Image address, or choose a file below"':''}></label>${img?`<input type="file" accept="image/*" data-img="${p}" aria-label="Upload ${k}">`:''}`;
+ }).join('');
+}
+const get=p=>p.split('.').reduce((o,k)=>o[k],draft);
+function set(p,v){const a=p.split('.'),k=a.pop();(a.length?get(a.join('.')):draft)[k]=v}
+function editor(msg=''){
+ const open=[...dlg.querySelectorAll('details[open]')].map(d=>d.dataset.d),y=dlg.scrollTop;
+ dlg.innerHTML=`<h2>Edit mode</h2><p>Changes are saved in this browser only. The password is a convenience lock, not real security.</p>${fields(draft,'')}<div class="tools"><button class="btn" data-act="save">Save changes</button><button class="btn" data-act="reset">Reset to original</button><button class="btn" data-act="exit">Exit edit mode</button><b role="status" id="st">${msg}</b></div>`;
+ open.forEach(p=>{const d=dlg.querySelector(`[data-d="${p}"]`);if(d)d.open=true});dlg.scrollTop=y;
+}
+function login(){
+ dlg.innerHTML=`<h2>Enter edit mode</h2><label>Password<input type="password" id="pw"></label><p id="err" role="alert"></p><button class="btn" data-act="login">Unlock</button> <button class="btn" data-act="exit">Cancel</button>`;
+}
+$('#admin').onclick=()=>{if(Auth.ok){draft=clone(data);editor()}else login();dlg.showModal()};
+dlg.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pw')dlg.querySelector('[data-act=login]').click()});
+dlg.addEventListener('input',e=>{const t=e.target;if(t.dataset.p)set(t.dataset.p,'list'in t.dataset?t.value.split('\n'):t.value)});
+dlg.addEventListener('change',e=>{
+ const t=e.target;if(!t.dataset.img||!t.files[0])return;
+ const im=new Image();
+ im.onload=()=>{const s=Math.min(1,700/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=im.width*s;cv.height=im.height*s;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);set(t.dataset.img,cv.toDataURL('image/jpeg',.8));URL.revokeObjectURL(im.src);editor('Image added. Save to keep it.')};
+ im.src=URL.createObjectURL(t.files[0]);
+});
+let armed=false;
+dlg.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;const{act,add,del}=b.dataset;
+ if(add){const a=get(add),base=add.split('.').reduce((o,k)=>o&&o[k],DEFAULT);a.push(blank(a[0]||base[0]));editor('Entry added')}
+ if(del){const a=del.split('.'),i=+a.pop(),list=get(a.join('.'));if(list.length>1){list.splice(i,1);editor('Entry removed. Save to keep it.')}else{Object.assign(list[0],blank(list[0]));editor('Last entry cleared')}}
+ if(act==='login'){if(await Auth.login($('#pw').value)){draft=clone(data);editor()}else $('#err').textContent='Wrong password. Try again.'}
+ if(act==='save'){data=clone(draft);render();let m='Saved';try{localStorage.setItem(KEY,JSON.stringify(data))}catch(x){m='Not saved: storage is full or blocked. Try smaller images.'}$('#st').textContent=m}
+ if(act==='reset'){if(!armed){armed=true;b.textContent='Click again to erase edits';return}armed=false;try{localStorage.removeItem(KEY)}catch(x){}data=clone(DEFAULT);draft=clone(data);render();editor('Original content restored')}
+ if(act==='exit'){Auth.logout();dlg.close()}
+});
+
+/* ---------- interactions ---------- */
+document.addEventListener('input',e=>{
+ const id=e.target.dataset.search;if(!id)return;const q=e.target.value.toLowerCase();
+ document.querySelectorAll(`#${id} .panel`).forEach(p=>p.style.display=p.textContent.toLowerCase().includes(q)?'':'none');
+});
+document.addEventListener('click',e=>{
+ if(e.target.id==='menu')$('#links').classList.toggle('open');
+ else if(e.target.closest('#links a'))$('#links').classList.remove('open');
+ if(e.target.id==='top')scrollTo({top:0,behavior:'smooth'});
+ if(e.target.id==='send'){
+  const to=data.contact.email,n=$('#note');
+  if(!to){n.textContent='No email address has been added yet.';return}
+  const a=document.createElement('a');a.target='_blank';a.href=`mailto:${to}?subject=${encodeURIComponent('Hello from '+$('#cn').value)}&body=${encodeURIComponent($('#cm').value)}`;a.click();
+  n.textContent='If nothing opened, write to '+to;
+ }
+});
+addEventListener('scroll',()=>{const d=document.documentElement;$('#prog').style.width=scrollY/(d.scrollHeight-innerHeight)*100+'%';$('#top').style.display=scrollY>600?'block':'none'},{passive:true});
+if(matchMedia('(pointer:fine)').matches)addEventListener('mousemove',e=>{const r=$('#ring');r.style.display='block';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px'});
+render();
+</script>
+</body>
+</html>
